@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio - Helena Galvão</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2C5AA0;
+            --secondary-color: #5D8FD4;
+            --accent-color: #8BB4E8;
+            --accent-color-2: #B8D4FF;
+            --accent-color-3: #E1ECFF;
+            --accent-color-4: #F0F6FF;
+            --text-color: #1A2B4A;
+            --light-color: #F8FBFF;
+            --dark-color: #0F1A2E;
+            --shadow: 0 4px 15px rgba(44, 90, 160, 0.15);
+            --gradient-1: linear-gradient(135deg, #2C5AA0, #5D8FD4);
+            --gradient-2: linear-gradient(135deg, #8BB4E8, #B8D4FF);
+            --gradient-3: linear-gradient(135deg, #B8D4FF, #E1ECFF);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            color: var(--text-color);
+            background-color: var(--light-color);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(139, 180, 232, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(93, 143, 212, 0.1) 0%, transparent 20%);
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+        }
+        
+        .creative-font {
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 251, 255, 0.9) 100%);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(44, 90, 160, 0.1);
+        }
+        
+        .navbar-brand {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            padding-left: 45px;
+        }
+        
+        .navbar-brand::before {
+            content: "❀";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+        
+        .nav-link {
+            color: var(--dark-color);
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color);
+        }
+        
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: var(--gradient-1);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(184, 212, 255, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+        }
+        
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .shape {
+            position: absolute;
+            opacity: 0.3;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .shape-1 {
+            width: 120px;
+            height: 120px;
+            background: var(--accent-color-2);
+            border-radius: 50% 50% 50% 0;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .shape-2 {
+            width: 80px;
+            height: 80px;
+            background: var(--accent-color-3);
+            border-radius: 50%;
+            top: 60%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+        
+        .shape-3 {
+            width: 100px;
+            height: 100px;
+            background: var(--accent-color);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            top: 80%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        
+        .shape-4 {
+            width: 150px;
+            height: 150px;
+            background: var(--secondary-color);
+            border-radius: 50% 20% 20% 50%;
+            top: 30%;
+            left: 70%;
+            animation-delay: 6s;
+        }
+        
+        .shape-5 {
+            width: 60px;
+            height: 60px;
+            background: var(--accent-color-2);
+            border-radius: 40% 60% 60% 40% / 60% 40% 60% 40%;
+            top: 15%;
+            left: 85%;
+            animation-delay: 1s;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+        
+        .hero-content {
+            z-index: 1;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+        
+        .hero-btn {
+            background-color: var(--accent-color-3);
+            color: var(--primary-color);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .hero-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--gradient-2);
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+        
+        .hero-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            color: var(--dark-color);
+        }
+        
+        .hero-btn:hover::before {
+            width: 100%;
+        }
+        
+        /* Sections */
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            font-size: 2.5rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-1);
+            border-radius: 2px;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .about-text {
+            flex: 1;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(44, 90, 160, 0.1);
+        }
+        
+        .about-text::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: var(--gradient-2);
+            border-radius: 25px;
+            z-index: -1;
+            opacity: 0.1;
+        }
+        
+        .about-image {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+        
+        .profile-img-container {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .profile-img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid transparent;
+            background: var(--gradient-1) padding-box, var(--gradient-2) border-box;
+            box-shadow: var(--shadow);
+            transform: rotate(5deg);
+            transition: transform 0.5s ease;
+        }
+        
+        .profile-img:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+        
+        .img-decoration {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            z-index: -1;
+        }
+        
+        .decoration-1 {
+            background: var(--accent-color-2);
+            border-radius: 50% 20% 20% 50%;
+            top: -20px;
+            right: 20px;
+            animation: pulse 3s infinite ease-in-out;
+        }
+        
+        .decoration-2 {
+            background: var(--accent-color);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            bottom: -10px;
+            left: 10px;
+            animation: pulse 3s infinite ease-in-out;
+            animation-delay: 1.5s;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.9;
+            }
+        }
+        
+        /* Curriculum Section */
+        .curriculum {
+            background: linear-gradient(135deg, #f8fbff 0%, #edf2f7 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .curriculum::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 90%, rgba(139, 180, 232, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 90% 10%, rgba(44, 90, 160, 0.05) 0%, transparent 50%);
+        }
+        
+        .card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            background: white;
+            border: 1px solid rgba(44, 90, 160, 0.1);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-1);
+            z-index: 2;
+        }
+        
+        .card:nth-child(2)::before {
+            background: var(--gradient-2);
+        }
+        
+        .card:nth-child(3)::before {
+            background: var(--gradient-3);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(44, 90, 160, 0.2);
+        }
+        
+        .card-header {
+            background-color: white;
+            color: var(--dark-color);
+            border-radius: 20px 20px 0 0 !important;
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(44, 90, 160, 0.1);
+        }
+        
+        .card-body {
+            padding: 30px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            color: white;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--gradient-2);
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+        
+        .btn-primary:hover::before {
+            width: 100%;
+        }
+        
+        .project-item, .extracurricular-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(44, 90, 160, 0.1);
+            transition: all 0.3s ease;
+            padding: 10px;
+            border-radius: 10px;
+        }
+        
+        .project-item:hover, .extracurricular-item:hover {
+            background-color: rgba(44, 90, 160, 0.05);
+            transform: translateX(5px);
+        }
+        
+        .project-item:last-child, .extracurricular-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .project-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .project-link:hover {
+            text-decoration: underline;
+            color: var(--secondary-color);
+            transform: translateX(3px);
+        }
+        
+        .project-links {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-top: 8px;
+        }
+        
+        .hours-badge {
+            background: var(--gradient-1);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        /* Contact Section */
+        .contact-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-2);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .contact-icon:hover {
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 10px 20px rgba(44, 90, 160, 0.2);
+        }
+        
+        .contact-icon:hover::before {
+            opacity: 1;
+        }
+        
+        .contact-icon i {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-color) 0%, #1A2B4A 100%);
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-1);
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Modal */
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .modal-header {
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            background: var(--gradient-1);
+            color: white;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .btn-close {
+            filter: invert(1);
+        }
+        
+        /* Badges */
+        .badge {
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .profile-img {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .card-body {
+                max-height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand creative-font" href="#">Portfólio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#inicio">Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#sobre">Sobre Mim</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#curriculo">Currículo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contato">Contato</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title creative-font">Helena Galvão</h1>
+                <p class="hero-subtitle">Bem-vindo ao meu portfólio – Exibindo habilidades e construtivamente.</p>
+                <a href="#sobre" class="btn hero-btn">Conheça Mais</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="about">
+        <div class="container">
+            <h2 class="section-title">Sobre Mim</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Meu nome é Helena Galvão Fatori Basseto, nasci em 2009. Curso Análise e Desenvolvimento de Sistemas na ETEC de Araçatuba.</p>
+                    <p>Sou uma estudante apaixonada por tecnologia e desenvolvimento de software. Tenho interesse em criar soluções inovadoras e funcionais que possam facilitar a vida das pessoas.</p>
+                    <p>Além da programação, também tenho interesse em design digital e busco sempre integrar essas duas áreas em meus projetos.</p>
+                    <div class="mt-4">
+                        <span class="badge bg-primary me-2">HTML/CSS</span>
+                        <span class="badge bg-primary me-2">JavaScript</span>
+                        <span class="badge bg-primary me-2">Bootstrap</span>
+                        <span class="badge bg-primary me-2">Python</span>
+                        <span class="badge bg-primary me-2">UI/UX Design</span>
+                        <span class="badge bg-primary me-2">C++</span>
+                        <span class="badge bg-primary me-2">Figma</span>
+                        <span class="badge bg-primary me-2">Canva</span>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="profile-img-container">
+                        <img src="https://via.placeholder.com/300" alt="Helena Galvão" class="profile-img">
+                        <div class="img-decoration decoration-1"></div>
+                        <div class="img-decoration decoration-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum Section -->
+    <section id="curriculo" class="curriculum">
+        <div class="container">
+            <h2 class="section-title">Currículo</h2>
+            
+            <div class="row">
+                <!-- Projetos Técnicos -->
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-laptop-code me-2"></i>Projetos Técnicos</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="mb-3">Conheça os projetos técnicos que desenvolvi durante meu curso de Análise e Desenvolvimento de Sistemas. Cada projeto representa um passo no meu aprendizado e desenvolvimento profissional.</p>
+                            
+                            <div class="project-item">
+                                <h5>Dicionário de Dados</h5>
+                                <p>Um dicionário de dados interdisciplinar desenvolvido em HTML e CSS, integrando conceitos de diversas matérias da base técnica do curso.</p>
+                                <a href="https://lenabasseto.github.io/dicionario/" class="project-link" target="_blank">
+                                    <i class="fas fa-external-link-alt me-1"></i>Acessar Projeto
+                                </a>
+                            </div>
+                            <div class="project-item">
+                                <h5>Quiz Interativo</h5>
+                                <p>Sistema de quiz desenvolvido em C++ com perguntas interdisciplinares da base comum e técnica, incluindo sistema de pontuação.</p>
+                            </div>
+                            <div class="project-item">
+                                <h5>Site Portfólio</h5>
+                                <p>Website pessoal desenvolvido para apresentar meu portifólio profissional, incluindo projetos e informações de contato. Você está nele!</p>
+                            </div>
+                            <div class="project-item">
+                                <h5>EcoTec Website</h5>
+                                <p>O projeto busca transformar a ETEC em um modelo de sustentabilidade inteligente, usando tecnologia, criatividade e gamificação para envolver os alunos na gestão de resíduos e promover a conscientização ambiental. Para isso criamos o layout de um programa.</p>
+                                <div class="project-links">
+                                    <a href="https://lenabasseto.github.io/ecotec/" class="project-link" target="_blank">
+                                        <i class="fas fa-external-link-alt me-1"></i>Acessar Site do Projeto
+                                    </a>
+                                    <a href="https://docs.google.com/document/d/1K8bGXZ6tN2RbuIqHgaSetOAKsLV0DD7kyjTWr4AJM48/edit?usp=drivesdk" class="project-link" target="_blank">
+                                        <i class="fas fa-file-alt me-1"></i>Documentação Completa
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Extracurriculares -->
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-graduation-cap me-2"></i>Extracurriculares</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="mb-3">Registro completo das atividades extracurriculares realizadas durante o ano letivo de 2025.</p>
+                            
+                            <div class="extracurricular-item">
+                                <h5>Vs Code com Python e Django</h5>
+                                <p><strong>Data:</strong> 10/05/2025</p>
+                                <p><strong>Carga Horária:</strong> 16 Horas</p>
+                                <p>Nos dias 10 e 17/05/2025, o UniSalesiano trabalhou a linguagem de programação Python. A oficina teve duração de 8 horas e focou em análise, planejamento e criação de interfaces. Durante as atividades, utilizamos Python e o Visual Studio Code para aplicar o que foi aprendido. O framework Django também foi usado para o desenvolvimento de aplicações web. Isso nos ajudou a criar projetos mais completos e dinâmicos.</p>
+                            </div>
+                            <div class="extracurricular-item">
+                                <h5>IDEATHON - Sustentabilidade e Tecnologia</h5>
+                                <p><strong>Data:</strong> 15/05/2025</p>
+                                <p><strong>Carga Horária:</strong> 5 Horas</p>
+                                <p>No dia 15/05/2025, o IDEATHON discutiu o tema "Sustentabilidade e Tecnologia", sugerindo soluções inovadoras para a aplicação da tecnologia a favor da sustentabilidade em instituições de ensino, empresas e comunidades. Ao longo da atividade, investigamos desafios práticos relacionados à gestão de resíduos, economia de energia e transporte sustentável, promovendo o pensamento colaborativo e o engajamento com causas ambientais.</p>
+                            </div>
+                            
+                            <button class="btn btn-primary mt-3 w-100" data-bs-toggle="modal" data-bs-target="#extracurricularModal">VER TODAS AS ATIVIDADES</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formação Acadêmica -->
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-university me-2"></i>Formação Acadêmica</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="project-item">
+                                <h5>Técnico em Desenvolvimento de Sistemas</h5>
+                                <p><strong>Instituição:</strong> ETEC de Araçatuba</p>
+                                <p><strong>Status:</strong> Cursando (1º ano)</p>
+                                <p><strong>Previsão de conclusão:</strong> 2027</p>
+                                <p>Sou estudante do primeiro ano do Técnico em Desenvolvimento de Sistemas integrado ao Ensino Médio na Etec de Araçatuba. O curso Técnico em Desenvolvimento de Sistemas integrado ao Ensino Médio da ETEC é uma formação que combina o currículo do ensino médio com as disciplinas técnicas para formar profissionais capazes de criar, implementar e manter sistemas de software. Os alunos aprendem programação, bancos de dados e desenvolvimento de aplicativos, além de terem a oportunidade de se aprofundar em conhecimentos sobre robótica e sistemas embarcados.</p>
+                            </div>
+                            <div class="project-item">
+                                <h5>Ensino Fundamental</h5>
+                                <p><strong>Status:</strong> Completo - 2024</p>
+                            </div>
+                            <div class="hours-badge">
+                                Total: 163 Horas de atividades extracurriculares
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contato" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contato</h2>
+            <p class="text-center mb-5">Entre em contato comigo através das redes sociais ou e-mail</p>
+            
+            <div class="contact-icons">
+                <a href="#" class="contact-icon">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="#" class="contact-icon">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="#" class="contact-icon">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="mailto:helena@exemplo.com" class="contact-icon">
+                    <i class="far fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Helena Galvão</div>
+                <div class="footer-text">
+                    <p>Desenvolvido com ❤️ e muita criatividade</p>
+                </div>
+            </div>
+            <p>&copy; 2025 Helena Galvão Fatori Basseto. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Modal Extracurriculares -->
+    <div class="modal fade" id="extracurricularModal" tabindex="-1" aria-labelledby="extracurricularModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="extracurricularModalLabel">Atividades Extracurriculares - 2025</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Cursos Flexíveis e Minicursos</h6>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item">
+                            <strong>Vs Code com Python e Django - Análise, Planejamento, e Interface</strong><br>
+                            <small>Nome da Empresa Parceira: CURSOS FLEXÍVEIS | Representante: James Clauton da Silva</small><br>
+                            <small>Data: 10/05/2025 | Carga Horária: 16 Horas</small><br>
+                            <p>Nos dias 10 e 17/05/2025, o UniSalesiano trabalhou a linguagem de programação Python. A oficina teve duração de 8 horas e focou em análise, planejamento e criação de interfaces. Durante as atividades, utilizamos Python e o Visual Studio Code para aplicar o que foi aprendido. O framework Django também foi usado para o desenvolvimento de aplicações web. Isso nos ajudou a criar projetos mais completos e dinâmicos.</p>
+                        </li>
+                        <li class="list-group-item">
+                            <strong>IDEATHON - Sustentabilidade e Tecnologia</strong><br>
+                            <small>Nome da Empresa Parceira: CURSOS FLEXÍVEIS | Representante: Sergio Ricardo Mazini</small><br>
+                            <small>Data: 15/05/2025 | Carga Horária: 5 Horas</small><br>
+                            <p>No dia 15/05/2025, o IDEATHON discutiu o tema "Sustentabilidade e Tecnologia", sugerindo soluções inovadoras para a aplicação da tecnologia a favor da sustentabilidade em instituições de ensino, empresas e comunidades. Ao longo da atividade, investigamos desafios práticos relacionados à gestão de resíduos, economia de energia e transporte sustentável, promovendo o pensamento colaborativo e o engajamento com causas ambientais.</p>
+                        </li>
+                        <li class="list-group-item">
+                            <strong>UI/UX e Design de Interfaces com Canva e Figma</strong><br>
+                            <small>Nome da Empresa Parceira: CURSOS FLEXÍVEIS | Representante: Francis</small><br>
+                            <small>Data: 24/06/2025 | Carga Horária: 16 Horas</small><br>
+                            <p>Nos dias 24 e 31 de maio de 2025, totalizando 16 horas de duração, foi realizada uma formação especial tratando dos princípios de UI/UX e do design de interfaces. As tarefas empregaram os softwares Canva e Figma, com ênfase na elaboração de protótipos contemporâneos, designs responsivos e aprimoramento da experiência do usuário em projetos digitais, através de métodos práticos e inovadores.</p>
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Fundamentos de Empreendedorismo e Pesquisa de Mercado</strong><br>
+                            <small>Nome da Empresa Parceira: CURSOS FLEXÍVEIS | Representante: Hércules</small><br>
+                            <small>Data: 07/06/2025 | Carga Horária: 8 Horas</small><br>
+                            <p>No dia 07 de junho de 2025 o Unisalesiano promoveu uma formação especial de 8 horas sobre Fundamentos de Empreendedorismo e Pesquisa de Mercado, sob a direção do professor Hércules. Uma ótima chance para expandir os conhecimentos em administração, inovação e análise de mercado - campos essenciais para quem está iniciando na carreira de desenvolvimento de sistemas!</p>
+                        </li>
+                        <li class="list-group-item">
+                            <strong>IOT integração com WEGNOLOGY</strong><br>
+                            <small>Nome da Empresa Parceira: CURSOS FLEXÍVEIS | Representante: Cleber Torres</small><br>
+                            <small>Data: 01/08/2025 | Carga Horária: 80 horas</small><br>
+                            <p>Neste curso, os alunos do polo de robótica aprenderam a programar dispositivos e aplicativos virtuais utilizando a plataforma Wegnology. Em seguida, eles aplicaram os conhecimentos e exercícios feitos em sala para programar o ESP32, transformando-o em um dispositivo físico integrado ao nosso ambiente virtual.</p>
+                        </li>
+                    </ul>
+                    
+                    <h6>Desenvolvimento, Tutoria e Apresentação de Projeto</h6>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item">
+                            <strong>Projeto interdisciplinar para criação de sites web</strong><br>
+                            <small>Nome da Empresa Parceira: EMPRESA CONVIDADA | Tipo: Projeto Interdisciplinar</small><br>
+                            <small>Data: 30/10/2025 | Carga Horária: 08 Horas</small><br>
+                            <small>Orientador(es): Rodrigo Albino | Integrantes: Rodrigo Albino Ezequiel, Helena, Sabrina, Vítor Redicopa</small><br>
+                            <p><strong>Objetivo:</strong> O projeto tem como objetivo aplicar, de forma prática e ágil, os conhecimentos em design e comunicação digital. Os alunos devem desenvolver o layout de uma página digital para um profissional autônomo ou uma empresa, priorizando a apresentação visual, a clareza da mensagem e o foco na ação principal desejada do usuário.</p>
+                            <p><strong>Justificativa:</strong> A atividade é importante porque estimula a integração entre teoria e prática, permitindo que os alunos compreendam como o design pode influenciar a comunicação e o engajamento digital. Além disso, promove o trabalho colaborativo, a criatividade e a capacidade de resolver problemas em prazos curtos, competências essenciais no mercado atual.</p>
+                            <p><strong>Metodologia:</strong> Os alunos foram organizados em grupos e receberam um tema específico. Cada equipe realizou uma pesquisa rápida sobre o público-alvo, definiu o objetivo do layout e planejou o conteúdo essencial da página. Em seguida, desenvolveram um protótipo de uma única tela, utilizando ferramentas como Figma, Canva ou até esboços manuais, finalizando com uma apresentação e feedback coletivo.</p>
+                            <p><strong>Resultados e Discussões:</strong> Criação de layouts funcionais, visualmente atrativos e adequados ao perfil do cliente definido. Durante as apresentações, os grupos discutem as decisões de design, justificam as escolhas de cores, tipografia e estrutura, e recebem sugestões de melhoria. Essa troca contribui para o aprendizado coletivo e o aprimoramento das habilidades em design e comunicação visual.</p>
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Dicionário de Dados Técnicos e QUIZ</strong><br>
+                            <small>Tipo: Projeto Interdisciplinar | Evento: Semana de Tecnologia 2025 - Projetec</small><br>
+                            <small>Data: 13/05/2025 | Carga Horária: 10 Horas</small><br>
+                            <small>Orientador(es): Prof. Carlos Fábio e Prof. Rafael Marcelino | Integrantes: Helena, Giovana e Giovanni (Dicionário de Dados), Helena (QUIZ)</small><br>
+                            <p>Para a Semana de Tecnologia de 2025, a Projetec, sob orientação dos professores Carlos Fábio e Rafael Marcelino, produziu dois projetos: um Dicionário de Dados das matérias da base técnica e um QUIZ com conteúdo da base comum e técnica. No Dicionário de Dados, trabalhamos com a linguagem HTML e a intertextualidade entre as matérias. Criamos um site com uma página inicial (index) que leva a outras páginas com informações de cada disciplina. Já no QUIZ, utilizamos a linguagem C para programar um jogo de perguntas e respostas. É possível escolher as matérias que se deseja responder e, ao final, o sistema mostra os acertos e erros.</p>
+                        </li>
+                    </ul>
+                    
+                    <h6>Outras Atividades</h6>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <strong>Ética na era da IA</strong><br>
+                            <small>Nome da Empresa Parceira: FMX | Representantes: Fabricio Dutra e Pedro Petra</small><br>
+                            <small>Data: 16/05/2025 | Carga Horária: 2h</small><br>
+                            <p>No dia 16/05/2025, a FMX discutiu o tema "Ética na era da Inteligência Artificial" discutindo os dilemas éticos ligados ao progresso da Inteligência Artificial. Ao longo da atividade, examinamos sobre o efeito da Inteligência Artificial na sociedade, no mercado de trabalho e na privacidade, estimulados a cultivar um raciocínio crítico acerca do uso consciente das tecnologias emergentes. A ação teve como objetivo incentivar a consciência ética e a discussão sobre os limites e obrigações no emprego da inteligência artificial.</p>
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Criar agentes com Inteligência Artificial</strong><br>
+                            <small>Nome da Empresa Parceira: FMX | Representantes: Fabricio Dutra e Pedro Petra</small><br>
+                            <small>Data: 16/05/2025 | Carga Horária: 2h</small><br>
+                            <p>No dia 16/05/2025, a FMX abordou o assunto "Criar agentes com Inteligência Artificial" no curso prático de 2 horas. Ao longo da atividade, aprendemos a criar agentes inteligentes, aplicando conceitos básicos de aprendizado de máquina e automação. A proposta possibilitou o desenvolvimento de soluções básicas com habilidade para tomar decisões de forma autônoma, estimulando a criatividade e o raciocínio lógico através de aplicações práticas e de fácil acesso.</p>
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Estágio na Tellius</strong><br>
+                            <small>Nome da Empresa Parceira: TELLIUS | Representante: Jennifer</small><br>
+                            <small>Data: 31/07/2025 | Carga Horária: 2h</small><br>
+                            <p>A palestrante Jennifer nos visitou para apresentar um empolgante projeto de estágio direcionado aos estudantes. Durante a sessão, ela detalhou as oportunidades de aprendizado, as responsabilidades-chave e os requisitos de participação, além de responder às dúvidas do público. O objetivo era despertar o interesse e fornecer um caminho claro para os alunos que buscam experiência prática na área.</p>
+                        </li>
+                        <li class="list-group-item">
+                            <strong>ChatBot e OmniChannel</strong><br>
+                            <small>Nome da Empresa Parceira: TELLIUS | Representante: Emerson Francisco Silva</small><br>
+                            <small>Data: 29/10/2025 | Carga Horária: 2h</small><br>
+                            <p>Emerson Francisco Silva explicou que o Omnichannel integra vários canais de atendimento em uma única plataforma e que os Chatbots automatizam a comunicação com o público. Também destacou o uso de dashboards e KPIs para analisar resultados e melhorar o desempenho nas empresas.</p>
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Mercado de trabalho e tecnologia</strong><br>
+                            <small>Nome da Empresa Parceira: FMX | Representante: Fabricio Felipe</small><br>
+                            <small>Data: 30/10/2025 | Carga Horária: 2h</small><br>
+                            <p>A FMX mostrou que novas profissões estão surgindo e que o recrutamento 4.0 valoriza mais atitude do que currículo. Apresentou o Scrum como método ágil da TI e incentivou a formação em tecnologia, lembrando que o futuro da área depende das pessoas, não dos robôs.</p>
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Hackathon</strong><br>
+                            <small>Data: 01/11/2025 | Carga Horária: 8h</small><br>
+                            <p>O Hackathon ETEC de Araçatuba 2025 foi realizado em 01/11/2025 com o tema "EcoTech na Escola", desafiando os alunos a prototipar soluções tecnológicas sustentáveis para problemas como consumo de recursos, gestão de resíduos, manutenção de horta e mobilidade no ambiente escolar. Os projetos foram avaliados por inovação, relevância, viabilidade e apresentação.</p>
+                        </li>
+                    </ul>
+                    
+                    <div class="hours-badge mt-4 text-center">
+                        Total: 163 Horas de aprendizado e desenvolvimento extracurricular em 2025
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Navbar active state on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if(pageYOffset >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.card, .about-text, .profile-img-container');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.opacity = "1";
+                    element.style.transform = "translateY(0)";
+                }
+            });
+        }
+        
+        // Set initial state for animation
+        document.querySelectorAll('.card, .about-text, .profile-img-container').forEach(element => {
+            element.style.opacity = "0";
+            element.style.transform = "translateY(20px)";
+            element.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+        });
+        
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+    </script>
+</body>
+</html>
